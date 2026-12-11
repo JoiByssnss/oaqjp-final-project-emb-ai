@@ -1,7 +1,12 @@
-from flask import Flask, request
+from flask import Flask, render_template, request
 from EmotionDetection.emotion_detection import emotion_detector
 
 app = Flask(__name__)
+
+
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 
 @app.route("/emotionDetector", methods=["GET"])
@@ -10,7 +15,7 @@ def emotion_detector_route():
     result = emotion_detector(text_to_analyze)
 
     if result["dominant_emotion"] is None:
-        return "Invalid text! Please try again!"
+        return "Invalid text! Please try again!", 400
 
     return (
         f"For the given statement, the system response is "
@@ -21,7 +26,6 @@ def emotion_detector_route():
         f"'sadness': {result['sadness']}. "
         f"The dominant emotion is {result['dominant_emotion']}."
     )
-
 
 
 def main():

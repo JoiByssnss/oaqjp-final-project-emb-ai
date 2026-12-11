@@ -7,11 +7,10 @@ app = Flask(__name__)
 @app.route("/emotionDetector", methods=["GET"])
 def emotion_detector_route():
     text_to_analyze = request.args.get("textToAnalyze", "")
-
-    if not text_to_analyze.strip():
-        return "Please provide text to analyze using the 'textToAnalyze' parameter.", 400
-
     result = emotion_detector(text_to_analyze)
+
+    if result["dominant_emotion"] is None:
+        return "Invalid text! Please try again!"
 
     return (
         f"For the given statement, the system response is "
@@ -22,6 +21,7 @@ def emotion_detector_route():
         f"'sadness': {result['sadness']}. "
         f"The dominant emotion is {result['dominant_emotion']}."
     )
+
 
 
 def main():

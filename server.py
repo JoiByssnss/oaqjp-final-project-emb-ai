@@ -1,3 +1,4 @@
+"""Flask server for the emotion detection applications."""
 from flask import Flask, request
 from EmotionDetection.emotion_detection import emotion_detector
 
@@ -6,6 +7,7 @@ app = Flask(__name__)
 
 @app.route("/emotionDetector", methods=["GET"])
 def emotion_detector_route():
+    """Analyze the submitted text and return its emotion results."""
     text_to_analyze = request.args.get("textToAnalyze", "")
     result = emotion_detector(text_to_analyze)
 
